@@ -1,16 +1,53 @@
 {
-  "environments": ["demo"],
+  "environments": [
+    "demo"
+  ],
   "flags": [
     {
-      "name": "ft_probate_fee_increase_2026",
+      "name": "ft_pcq_token",
       "type": "boolean",
       "retirementApproved": true,
-      "approvedAfterMinutes": 0,
+      "approvedAfterMinutes": 15,
       "legacyTests": [
-        "should return true when the ft_probate-fee-increase_2026 toggle is false",
-        "should return false when the ft_probate-fee-increase_2026 toggle is not set"
+        "token feature disabled sets the options to redirect to PCQ when email is missing",
+        "token feature disabled sets the options to redirect to PCQ when email is present"
       ],
-      "states": { "demo": { "enabled": true, "segmentOverrides": 0, "identityOverrides": 0 } }
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_enable_webchat",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 120,
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_pcq",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 240,
+      "legacyTests": [
+        "PCQ feature toggle is OFF should continue the journey to /summary"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
     }
   ]
 }
