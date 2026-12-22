@@ -8,7 +8,7 @@ const FormatUrl = require('app/utils/FormatUrl');
 const logger = require('app/components/logger')('Init');
 
 const completeEqualityTask = (params) => {
-    if (params.isEnabled && !get(params.req.session.form, 'equality.pcqId', false)) {
+    if (!get(params.req.session.form, 'equality.pcqId', false)) {
         const fetchOpts = fetchOptions({}, 'GET', {});
         fetchJson(FormatUrl.format(config.services.equalityAndDiversity.url, config.endpoints.health), fetchOpts)
             .then(json => {

@@ -15,12 +15,11 @@ const stopStub = () => {
     delete require.cache[require.resolve('test/service-stubs/equalityAndDiversityHealth')];
 };
 describe('completeEqualityTask', () => {
-    describe('PCQ feature toggle is ON and health is UP', () => {
+    describe('PCQ health is UP', () => {
         before(() => startStub());
 
         it('should redirect to PCQ', (done) => {
             const params = {
-                isEnabled: true,
                 req: {
                     session: {
                         form: {}
@@ -48,10 +47,9 @@ describe('completeEqualityTask', () => {
         after(() => stopStub());
     });
 
-    describe('PCQ feature toggle is ON and health is DOWN', () => {
+    describe('PCQ health is DOWN', () => {
         it('should continue the journey to /summary', (done) => {
             const params = {
-                isEnabled: true,
                 req: {
                     session: {
                         form: {}
@@ -72,33 +70,6 @@ describe('completeEqualityTask', () => {
                 expect(redirectSpy.calledOnce).to.equal(true);
                 expect(redirectSpy.calledWith(`${config.app.basePath}/summary`)).to.equal(true);
                 redirectSpy.restore();
-                done();
-            }, 500);
-        });
-    });
-
-    describe('PCQ feature toggle is OFF', () => {
-        it('should continue the journey to /summary', (done) => {
-            const params = {
-                isEnabled: false,
-                req: {
-                    session: {
-                        form: {}
-                    }
-                },
-                res: {
-                    redirect: sinon.spy()
-                },
-                next: sinon.spy()
-            };
-
-            completeEqualityTask(params);
-
-            setTimeout(() => {
-                sinon.assert.calledOnce(params.res.redirect);
-                expect(params.res.redirect.calledOnce).to.equal(true);
-                expect(params.res.redirect.calledWith('/summary')).to.equal(true);
-
                 done();
             }, 500);
         });
