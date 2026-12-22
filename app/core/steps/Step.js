@@ -58,10 +58,7 @@ class Step {
         ctx = assign(ctx, sanitizeInput(req.body));
         ctx = FeatureToggle.appwideToggles(req, ctx, config.featureToggles.appwideToggles);
 
-        const isFTEnabled = (key) => {
-            return ctx.featureToggles?.[key] === 'true';
-        };
-        ctx.isWebChatEnabled = isFTEnabled('ft_enable_webchat');
+        ctx.isWebChatEnabled = true;
 
         return ctx;
     }
