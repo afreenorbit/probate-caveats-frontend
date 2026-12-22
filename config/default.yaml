@@ -13,7 +13,6 @@ featureToggles:
   ft_caveats_shutter: 'probate-caveats-fe-shutter'
   ft_pcq: 'probate-caveats-pcq'
   ft_pcq_token: 'probate-caveats-pcq-token'
-  ft_probate_fee_increase_2026 : 'probate-fee-increase-2026'
   ft_enable_webchat: 'probate-caveat-enable-webchat'
   appwideToggles: ['ft_enable_webchat']
 app:
