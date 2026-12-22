@@ -6,7 +6,6 @@ const {v4: uuidv4} = require('uuid');
 const {fetchOptions, fetchJson} = require('app/components/api-utils');
 const FormatUrl = require('app/utils/FormatUrl');
 const logger = require('app/components/logger')('Init');
-const featureToggle = new (require('app/utils/FeatureToggle'))();
 
 const completeEqualityTask = (params) => {
     if (params.isEnabled && !get(params.req.session.form, 'equality.pcqId', false)) {
@@ -21,8 +20,7 @@ const completeEqualityTask = (params) => {
                         pcqId: uuidv4()
                     };
 
-                    featureToggle.callCheckToggle(params.req, params.res, params.next, params.res.locals.launchDarkly,
-                        'ft_pcq_token', featureToggle.toggleFeature);
+                    params.next();
 
                 } else {
                     pcqDown(params);
