@@ -15,34 +15,11 @@ describe('startapply/index.js', () => {
     });
 
     describe('handleGet()', () => {
-        it('should return true when the ft_probate-fee-increase_2026 toggle is set', (done) => {
+        it('should return the 2026 application fee', (done) => {
             const ctxToTest = {};
             const formdata = {};
-            const featureToggles = {
-                ft_probate_fee_increase_2026: true
-            };
-            const [ctx] = StartApply.handleGet(ctxToTest, formdata, featureToggles);
+            const [ctx] = StartApply.handleGet(ctxToTest, formdata);
             expect(ctx.applicationFee).to.equal(4);
-            done();
-        });
-
-        it('should return true when the ft_probate-fee-increase_2026 toggle is false', (done) => {
-            const ctxToTest = {};
-            const formdata = {};
-            const featureToggles = {
-                ft_probate_fee_increase_2026: false
-            };
-            const [ctx] = StartApply.handleGet(ctxToTest, formdata, featureToggles);
-            expect(ctx.applicationFee).to.equal(3);
-            done();
-        });
-
-        it('should return false when the ft_probate-fee-increase_2026 toggle is not set', (done) => {
-            const ctxToTest = {};
-            const formdata = {};
-            const featureToggles = {};
-            const [ctx] = StartApply.handleGet(ctxToTest, formdata, featureToggles);
-            expect(ctx.applicationFee).to.equal(3);
             done();
         });
     });
