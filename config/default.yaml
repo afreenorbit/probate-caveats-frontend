@@ -12,8 +12,7 @@ featureToggles:
     key: 'LAUNCHDARKLY_USER_KEY'
   ft_caveats_shutter: 'probate-caveats-fe-shutter'
   ft_pcq: 'probate-caveats-pcq'
-  ft_enable_webchat: 'probate-caveat-enable-webchat'
-  appwideToggles: ['ft_enable_webchat']
+  appwideToggles: []
 app:
   useHttps: 'false'
   port: '3000'
