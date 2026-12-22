@@ -1,12 +1,11 @@
 # Why this fork exists
 
-A demo for the WeMakeDevs Night Shift hackathon: [Graveyard Crew](https://github.com/afreenorbit/night-shift) retires one
-real feature toggle, `ft_probate_fee_increase_2026`, from HMCTS's MIT-licensed app.
+A demo for the WeMakeDevs Night Shift hackathon: [Graveyard Crew](https://github.com/afreenorbit/night-shift) retires real
+feature toggles from HMCTS's MIT-licensed app and fixes SonarQube issues in it.
 
-- The code and tests are HMCTS's own. Only this folder, `night-shift.config.json`, the workflow and
-  `.sonarcloud.properties` were added to run the crew.
-- The approval is the demo owner's. HMCTS's real LaunchDarkly settings are private, so "on" is an assumption, not their
-  production state.
+- The code and tests are HMCTS's own. Only this folder, `night-shift.config.json` and the workflow were added to run the crew.
+- The approvals are the demo owner's. HMCTS's real LaunchDarkly settings are private, so "on" is an assumption, not their
+  production state. `ft_caveats_shutter` is never up for removal: it is the app's emergency off switch.
 - Nothing here is sent to HMCTS, and this fork is not affiliated with them.
-- SonarQube Cloud analyses this fork automatically, so its gate here has no coverage figure. GitHub Actions runs HMCTS's
-  unit tests.
+- GitHub Actions runs HMCTS's unit and component tests with coverage, then the SonarQube Cloud scan. Until 22 December 2026
+  SonarQube Cloud analysed this fork automatically, without a coverage figure.
