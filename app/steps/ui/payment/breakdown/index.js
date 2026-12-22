@@ -30,8 +30,8 @@ class PaymentBreakdown extends Step {
         const fees = formdata.fees;
         this.checkFeesStatus(fees);
 
-        ctx.applicationFee = parseFloat(fees.total).toFixed(2);
-        ctx.total = parseFloat(fees.total).toFixed(2);
+        ctx.applicationFee = Number.parseFloat(fees.total).toFixed(2);
+        ctx.total = Number.parseFloat(fees.total).toFixed(2);
         return [ctx, ctx.errors];
     }
 
