@@ -1,0 +1,16 @@
+{
+  "environments": ["demo"],
+  "flags": [
+    {
+      "name": "ft_probate_fee_increase_2026",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 0,
+      "legacyTests": [
+        "should return true when the ft_probate-fee-increase_2026 toggle is false",
+        "should return false when the ft_probate-fee-increase_2026 toggle is not set"
+      ],
+      "states": { "demo": { "enabled": true, "segmentOverrides": 0, "identityOverrides": 0 } }
+    }
+  ]
+}

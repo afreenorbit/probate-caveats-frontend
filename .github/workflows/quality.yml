@@ -1,0 +1,26 @@
+name: Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+# SonarQube Cloud scans main and pull requests itself (automatic analysis), so no token is stored here.
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: corepack enable && yarn install --immutable
+        env:
+          YARN_ENABLE_SCRIPTS: "false"
+      - name: Unit tests
+        env:
+          NODE_ENV: testing
+          NODE_PATH: .
+          LOG_LEVEL: error
+        run: yarn mocha test/unit --reporter dot --recursive --timeout 10000 --exit

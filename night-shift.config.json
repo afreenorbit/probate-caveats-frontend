@@ -1,0 +1,28 @@
+{
+  "app": {
+    "root": ".",
+    "src": "app",
+    "test": "test/unit",
+    "alsoSearch": ["config/default.yaml"],
+    "approvals": ".night-shift/approvals.json",
+    "testFilePattern": "test.*\\.js$"
+  },
+  "commands": {
+    "test": {
+      "args": ["{root}/node_modules/mocha/bin/mocha.js", "test/unit", "--reporter", "dot", "--recursive", "--timeout", "10000", "--exit"],
+      "env": { "NODE_ENV": "testing", "NODE_PATH": ".", "LOG_LEVEL": "error" }
+    },
+    "guard": {
+      "args": ["{root}/node_modules/mocha/bin/mocha.js", "--reporter", "dot", "--timeout", "10000", "--exit", "--grep", "{skip}", "--invert"],
+      "env": { "NODE_ENV": "testing", "NODE_PATH": ".", "LOG_LEVEL": "error" }
+    }
+  },
+  "flagUsage": "Toggles are read with featureToggle.isEnabled(featureToggles, '<flag>'), registered per route with featureToggle.callCheckToggle(...) in app/featureToggles.js, and mapped to LaunchDarkly keys under featureToggles in config/default.yaml.",
+  "review": {
+    "maxChangedFiles": 8,
+    "maxChangedLines": 150,
+    "humanReviewPaths": [".night-shift/", "package.json", "yarn.lock", ".github/", "sonar-project.properties", "infrastructure/", "charts/"],
+    "deletedFilesNeedReview": true
+  },
+  "merge": { "requireUpToDateWithMain": true, "maxRefreshes": 1 }
+}
