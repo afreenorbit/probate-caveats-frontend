@@ -8,7 +8,7 @@ const init18next = require('app/core/initSteps').initI18Next;
 const FieldError = (param, keyword, resourcePath, contentCtx = {}, language = 'en') => {
     if (!i18next.isInitialized) {
         init18next();
-        i18next.changeLanguage(language);
+        void i18next.changeLanguage(language);
     }
 
     const key = `errors.${param}.${keyword}`;
@@ -22,7 +22,7 @@ const FieldError = (param, keyword, resourcePath, contentCtx = {}, language = 'e
 };
 
 const generateErrors = (errs, ctx, formdata, errorPath, language = 'en') => {
-    i18next.changeLanguage(language);
+    void i18next.changeLanguage(language);
     const contentCtx = assign({}, sanitizeInput(formdata), sanitizeInput(ctx), {});
     if (errs.find((e) => e.keyword === 'oneOf')) {
         return [FieldError('crossField', 'oneOf', errorPath, contentCtx, language)];
