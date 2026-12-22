@@ -11,7 +11,6 @@ featureToggles:
     lastName: 'Frontend'
     key: 'LAUNCHDARKLY_USER_KEY'
   ft_caveats_shutter: 'probate-caveats-fe-shutter'
-  ft_pcq: 'probate-caveats-pcq'
   appwideToggles: []
 app:
   useHttps: 'false'
